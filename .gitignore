@@ -1,0 +1,43 @@
+# Secretos y configuración privada
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+*.secret
+.netrc
+.npmrc
+.pypirc
+
+# Dependencias y resultados generados
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+.expo/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Temporales, respaldos y herramientas locales
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.transfer-tools/
+*.zip
