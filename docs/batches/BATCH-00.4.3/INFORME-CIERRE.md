@@ -10,7 +10,7 @@ Línea base: BATCH 00.4.2 — v1.0-RC3, candidata documental; no aprobación de 
 - Repositorio local elegido: `D:/JCMONTUFAR DOCUMENTOS/TAXIAPP/proyecto-movilidad-RC3`.
 - Git: 2.55.0.windows.5. GitHub CLI: 2.106.0 (2026-11-25).
 - GitHub CLI no estaba instalado; se extrajo la distribución oficial Windows amd64 en LocalAppData/Programs/GitHubCLI, fuera del proyecto, tras verificar SHA-256 con los checksums oficiales. Sin instalación de dependencias del sistema futuro.
-- Integración GitHub autenticada como `jcmontufar`. GitHub CLI: autenticación interactiva iniciada, pendiente de completar al preparar este informe.
+- Integración GitHub autenticada como `jcmontufar`. GitHub CLI: autenticación completada y cuenta `jcmontufar` confirmada mediante API. Git HTTPS configurado con el helper oficial de GitHub CLI, sin credenciales en el proyecto.
 - Identidad Git: nombre y correo recuperados de configuración global existente y fijados localmente; no se inventaron datos. El correo no se reproduce aquí; constará en la autoría del commit.
 - No existían directorios .git en el espacio de trabajo, historial, ramas previas ni cambios versionados. Se inicializó main y se configuró origin; sin descarte de archivos.
 
@@ -18,10 +18,13 @@ Línea base: BATCH 00.4.2 — v1.0-RC3, candidata documental; no aprobación de 
 
 - Destino: https://github.com/jcmontufar/proyecto-movilidad
 - Origin: https://github.com/jcmontufar/proyecto-movilidad.git
-- Consulta con integración: 404 (no distingue por sí sola inexistencia de falta de acceso).
-- Existencia, historial remoto, rama principal y visibilidad privada: pendientes de comprobación con CLI autenticado.
-- Commit inicial local: este informe forma parte del commit con mensaje `docs: establish specification v1.0-RC3 and repository workflow` y cuerpo que identifica BATCH 00.4.3. Consultar su hash con `git log -1 --format=%H`. Push: pendiente; no se declara publicación exitosa. La creación del commit local no presume compatibilidad del historial remoto ni autoriza sobrescribirlo.
-- Sincronización HEAD/origin/main: pendiente.
+- La consulta inicial con integración devolvió 404; se conservó como diagnóstico provisional, sin asumir inexistencia.
+- Tras autenticar GitHub CLI, el repositorio ya existía y estaba vacío (`isEmpty=true`), bajo `jcmontufar/proyecto-movilidad`, con visibilidad PRIVATE. No fue necesario crearlo ni cambiar su visibilidad.
+- `git fetch origin` y `git ls-remote origin` confirmaron ausencia de referencias e historial remoto previo; no hubo divergencia ni contenido incompatible.
+- Publicación inicial ejecutada correctamente: `git push -u origin main`. La rama principal remota quedó en main y el repositorio dejó de estar vacío.
+- Commit inicial conservado y publicado: `cd59a434ad1c95d984196f3f69a4f4b774f67e1a`, mensaje `docs: establish specification v1.0-RC3 and repository workflow`.
+- Verificación posterior al push: HEAD y origin/main coincidieron en el commit inicial; directorio limpio. API de GitHub confirmó commit, propietario/nombre, PRIVATE y main, y los 20 blobs remotos coincidieron con el árbol local.
+- Este informe se actualiza en un commit adicional de cierre de BATCH 00.4.3, sin reescribir el commit inicial. La autorización expresa de continuar publicando main cubre este cierre de la inicialización. El hash final se obtiene mediante `git log -1 --format=%H` y se comunica en el informe final del chat, evitando un hash autorreferente dentro del commit.
 
 ## Archivos incorporados y originales conservados
 
@@ -52,9 +55,13 @@ Se conservaron sin alteraciones las carpetas hermanas proyecto-movilidad (candid
 
 ## Incidencias, limitaciones y preparación
 
-La integración confirma cuenta, pero carece de operación de creación de repositorios. Se usa GitHub CLI como alternativa. Los 20 archivos staged fueron revisados por inventario, integridad y patrones de secretos; la comprobación de espacios ajustada para respetar la línea base terminó sin errores. Se prepara el commit inicial local autorizado, sin publicar mientras no pueda verificarse el remoto. La autenticación CLI pendiente es el bloqueo actual para comprobar/crear el remoto privado y publicar. No se presume que un 404 demuestre inexistencia.
+El primer código de dispositivo expiró sin guardar sesión CLI. En la continuación se emitió un nuevo código, el usuario completó la autorización y GitHub CLI confirmó `jcmontufar`. La integración carecía de creación de repositorios; CLI permitió inspeccionar y publicar. El remoto ya existía privado y vacío, por lo que no se ejecutó creación ni cambio de visibilidad.
 
-Dictamen actual: NO APTO PARA BATCH 00.5 mientras no se confirme publicación, sincronización y visibilidad privada. BATCH 00.5 no iniciado. Los pendientes funcionales/documentales RC3 permanecen y deben tratarse dentro de su alcance posterior autorizado.
+Los 20 archivos staged se revisaron por inventario, integridad y patrones de secretos; la comprobación de espacios ajustada para respetar la línea base terminó sin errores. No se usaron force push, reescritura de historial, merges, releases ni despliegues. El commit inicial y los antecedentes locales se conservaron. La única modificación posterior al commit inicial es este informe de cierre.
+
+Limitación documental conservada: prototipo.pdf y TRANSFERENCIA-BATCH-00.md no estaban disponibles en las ubicaciones inspeccionadas; no se publicaron fuentes no revisadas. Los pendientes de negocio/diseño de RC3 siguen vigentes y no se resuelven con este BATCH.
+
+Dictamen: APTO PARA BATCH 00.5 desde la preparación operativa del repositorio: línea base RC3 preservada, protocolo instalado, publicación privada inicial y sincronización verificadas. Este dictamen no aprueba producción ni implementaciones y no inicia BATCH 00.5, que requiere su mandato específico.
 
 ## Manifiesto SHA-256 de originales RC3
 
