@@ -16,7 +16,7 @@ Las condiciones y puertas propuestas están en [auditoría](AUDITORIA-TECNICA.md
 - Git 2.55.0.windows.5 y GitHub CLI 2.106.0 existentes; Python 3.12 se utilizó para comprobaciones documentales, sin instalar dependencias.
 - `git fetch origin` completado antes de trabajar. HEAD, main y origin/main coincidían en `acb864b7e37a69f3c2e7df3e60c467170cd0ae00`; no había cambios posteriores, divergencia o trabajo local ajeno.
 - Commit de inicio/referencia de esta auditoría: `acb864b7e37a69f3c2e7df3e60c467170cd0ae00` (base v1.0-RC3 con protocolo 00.4.3). Se creó `docs/batch-00.5-auditoria` directamente desde él; no se alteró main.
-- La publicación de la rama y apertura de PR están autorizadas por el mandato BATCH 00.5. Su verificación final se registra en la continuación operativa de este informe y en el resumen del chat, sin hash autorreferente del propio commit.
+- La publicación de la rama y apertura de PR están autorizadas por el mandato BATCH 00.5; se ejecutaron y comprobaron como se registra a continuación. El hash final del propio commit se comunica en el resumen del chat para evitar una referencia circular.
 
 ## Entregables y alcance de revisión
 
@@ -70,3 +70,13 @@ No hay código funcional implementado ni evidencia experimental de capacidad nac
 No se desarrolló código funcional, creó aplicación/paquete/base de datos, instaló dependencia, desplegó infraestructura, ejecutó POC, amplió MVP o modificó reglas. No se inicia BATCH 01. No se fusionará el PR ni se activará auto-merge; se espera aprobación expresa PO.
 
 El próximo paso recomendado es revisar el PR y decidir sobre el dictamen/puertas; después, emitir un mandato específico de BATCH 01 que permita concretar contratos sin suponer decisiones comerciales.
+
+## Publicación y verificación en GitHub
+
+- Commit de auditoría creado con el mensaje recomendado: `5e663f962f9d4c8f0bddae7875a75328494c38ae` — `docs: complete BATCH 00.5 technical specification audit`.
+- `git push -u origin docs/batch-00.5-auditoria` ejecutado correctamente; rama local configurada para seguir `origin/docs/batch-00.5-auditoria`.
+- [Pull Request #1 — BATCH 00.5 — Auditoría técnica de la especificación RC3](https://github.com/jcmontufar/proyecto-movilidad/pull/1), abierto hacia main con resumen, estadísticas, riesgos, validaciones, decisiones, archivos y limitaciones.
+- Tras publicar, `git fetch origin` y `git rev-parse` confirmaron HEAD local y rama remota en el commit de auditoría, con directorio limpio. Main local y origin/main conservaron `acb864b7e37a69f3c2e7df3e60c467170cd0ae00`.
+- GitHub confirmó cinco archivos ADDED, ninguna eliminación; PR OPEN, `mergedAt=null` y `autoMergeRequest=null`. Repositorio PRIVATE y rama principal main reconfirmados.
+- Este apartado se incorpora como commit documental adicional en la misma rama del BATCH, conservando el commit de auditoría. Después se vuelve a publicar y verificar sincronización, árbol remoto, estado del PR y main sin modificaciones.
+- Los altos siguen abiertos para decisión/diseño. No hay bloqueo técnico para entregar la auditoría; queda pendiente la revisión y aprobación expresa del PO. No se fusiona ni se habilita auto-merge.
