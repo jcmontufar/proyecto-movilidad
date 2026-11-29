@@ -1,6 +1,6 @@
 # Requerimientos no funcionales
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.1 · **Versión:** v1.0-RC2 candidata a aprobación
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata para aprobación documental y diseño posterior.
 **Fecha:** 27 de noviembre de 2026 (Guatemala). Fuentes: TRANSFERENCIA-BATCH-00.md y prototipo.pdf. No implementado; criterios y metas no son pruebas ejecutadas.
 
 ## Catálogo verificable
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | RNF-01 | Autenticación persistente y autorización por rol/ámbito | Token inválido, flotilla ajena, exafiliado y servicio ajeno rechazados; POC-04 | Acordado; detalle BATCH 01 |
 | RNF-02 | Datos sensibles privados y cifrados | Revisar transporte, almacenamiento y secretos; documentos no públicos, pruebas acceso negativo | PDF; diseño criptográfico pendiente |
-| RNF-03 | Consistencia financiera | POC-06: cero doble gasto, duplicado o saldo negativo por concurrencia; rollback | Obligatorio |
+| RNF-03 | Consistencia financiera exacta y dos decimales ROUND_HALF_UP (DEC-094–096); condiciones DEC-099–103 | POC-06: cero doble gasto, duplicado o saldo negativo por concurrencia; rollback | Obligatorio |
 | RNF-04 | Instancias stateless y escalabilidad horizontal | POC-07 compara 1 y varias instancias y caída de una | DEC-060 |
 | RNF-05 | Segmentar por municipio | POC-02/04/07: filtros territoriales e aislamiento de canales | 340 municipios como horizonte, no capacidad probada |
 | RNF-06 | Eventos críticos durables e idempotentes | Fallo tras commit, reintento consumidor y reconciliación sin pérdida financiera | DEC-064–065 |
@@ -33,3 +33,7 @@ No hay benchmark, POC ni auditoría de seguridad ejecutados. Ninguna cifra sint�
 
 RNF-01 a RNF-16 conservan contenido y metas candidatas. Su verificación funcional se apoya en RF-02.01/02 (autorización), RF-12.01/02 (adjudicación), RF-19.04 y RF-22.02/03/04 (finanzas), RF-16.01/02/03 (GPS) y RF-18.02 (recuperación). En referencias con barra, el sufijo pertenece al mismo módulo; la tabla de trazabilidad usa IDs completos. Ninguna POC ni SLA se da por ejecutado o demostrado.
 
+
+## Precisiones RC4 sin alterar metas no validadas
+
+PIN seguro cuatro dígitos/uso único/servidor, cinco fallos consecutivos y bloqueo inicial cinco minutos; sin texto plano/logs/exposición al conductor. Autorización por recurso/operación/fase, aislamiento de flotillas y de fondos personales; revocación conforme desafiliación. Referencias GPS 30 días, rutas/chats 90 días y evidencias un año o caso abierto sujetas a revisión legal, no certificadas; contabilidad/fiscalidad por definir. Proximidad y llegada distintas: precisión, antigüedad y tolerancia GPS se concretan en BATCH 01. No se inventan números. Los objetivos de rendimiento/batería/RPO/RTO/accesibilidad siguen candidatos y no pruebas ejecutadas.

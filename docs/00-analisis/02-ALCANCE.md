@@ -1,6 +1,6 @@
 # Alcance del producto
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.2 · **Versión:** v1.0-RC3 candidata para auditoría técnica de Codex.
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata para aprobación documental y diseño posterior.
 **Fecha:** 27 de noviembre de 2026 (Guatemala). **Estado:** revisión del Product Owner y auditoría técnica de Codex pendientes.
 
 Fuentes: TRANSFERENCIA-BATCH-00.md (27/11/2026, síntesis consolidada) y prototipo.pdf (4 páginas). Última decisión explícita prevalece. Los criterios describen verificaciones futuras; no acreditan implementación ni pruebas ejecutadas.
@@ -49,5 +49,9 @@ BATCH 00.4 produce exclusivamente documentación. Diseño detallado en BATCH 01;
 
 ## Revisión de impacto RC3 — actualiza la nota de BATCH 00.4.1
 
-Se conservan literalmente los 28 IDs/nombres/resultados de la tabla de módulos. RF-MM queda alias histórico; RF-MM.OO identifica operación dentro del mismo módulo. MOD-22 describe comisión conservada por servicio como objetivo consolidado, y su conservación/snapshot DEC-077 está ratificada (RF-22.06). DEC-074–081 ratifican motor, configuración por ámbito, versiones, condiciones históricas, flags, auditoría, cambios y vigencia programada dentro de MOD-22/MOD-28 existentes; no crean módulos ni habilitan funciones fuera del alcance. BATCH 01 define contratos y permisos detallados; la negociación abierta sigue pendiente.
+Se conservan literalmente los 28 IDs/nombres/resultados de la tabla de módulos. RF-MM queda alias histórico; RF-MM.OO identifica operación dentro del mismo módulo. MOD-22 describe comisión conservada por servicio como objetivo consolidado, y su conservación/snapshot DEC-077 está ratificada (RF-22.06). DEC-074–081 ratifican motor, configuración por ámbito, versiones, condiciones históricas, flags, auditoría, cambios y vigencia programada dentro de MOD-22/MOD-28 existentes; no crean módulos ni habilitan funciones fuera del alcance. BATCH 01 define contratos y permisos detallados; la negociación abierta conserva política desde publicación de solicitud vigente por DEC-097; contratos técnicos y condiciones indicados siguen pendientes.
 
+
+## Precisión RC4 dentro de los 28 módulos existentes
+
+DEC-094–157 no añaden módulos ni aplicaciones: precisan finanzas, cancelación, afiliación, PIN, privacidad, encomiendas y disciplina ya presentes. Capacidad pasajeros: menor entre cuatro y capacidad legal/homologada/segura, piloto excluido. Bloqueo ordinario por proximidad/plazo, llegada real distinta de radio; asistencia y seguridad preservadas. Devolución estándar informada 50% y siete minutos no autoriza cobrar mercancía, deuda automática o retiro de efectivo. Las siete POC siguen pendientes; RC4 candidata no inicia BATCH 01 ni producción.

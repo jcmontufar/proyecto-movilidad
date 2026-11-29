@@ -1,6 +1,6 @@
 # Factibilidad preliminar
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.2 · **Versión:** v1.0-RC3 candidata para auditoría técnica de Codex.
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata para aprobación documental y diseño posterior.
 **Fecha:** 27 de noviembre de 2026 (Guatemala). Fuentes: TRANSFERENCIA-BATCH-00.md y prototipo.pdf. No implementado; criterios y metas no son pruebas ejecutadas.
 
 Piloto Quezaltepeque; expansión gradual a 340 municipios. Hipótesis de dimensionamiento: 100/1,000/5,000/34,000/100,000 registrados y 50/500/2,500/17,000/50,000 simultáneos. A 17k activos y GPS cada 10 s: 1,700 actualizaciones/s, 48.96 millones en 8 h, 1,468.8 millones en 30 días. Escenarios sintéticos no demanda real. GPS y fanout serán cargas dominantes probables. Evitar persistir todas las posiciones indefinidamente y recalcular rutas en cada GPS. Separar cargas y medir antes de extraer servicios. Si dos mensajes facturables por actualización, 2,937.6 millones mensuales en ese escenario; evaluar límites y costos reales.
@@ -9,7 +9,7 @@ Supuestos históricos de presupuesto (no cotizaciones actuales verificadas en es
 
 Escenarios comerciales ilustrativos (26 días, Q10 promedio, 5%): 30 conductores ×5 viajes/día -> Q1,950 bruto/mes; 100×10 -> Q13,000; 300×15 -> Q58,500. Punto equilibrio ejemplo: Q0.50 comisión - Q0.0425 pasarela - Q0.10 mapas - Q0.03 otros = Q0.3275 contribución; Q3,000 fijos -> 9,161 servicios/mes (redondeo hacia arriba), 45 conductores a 8 servicios diarios y 26 días. No confundir con viajes fuera de app ni utilidad neta. Incorporar solicitudes no convertidas y costos por SKU en modelo final. No concluir rentabilidad sin datos reales.
 
-Riesgos y pendientes: GPS SO y batería (POC01); cartografía local (POC03); costos mapas/Realtime (medición y límites); pasarela no acepta saldo/transferencias (confirmación contractual); fraude/contracargos (conciliación, política pendiente); concurrencia financiera (POC06); adopción y conectividad (piloto y capacitación); normativa municipal Quezaltepeque, licencias/seguros, intermediación, impuestos/facturación, privacidad, saldo prepago, cláusulas cancelación y encomiendas (consulta profesional); compensación cliente pendiente; responsable costo pasarela pendiente; tarifas reales, límites de carga, umbrales sanciones, tiempos/radios, redondeo, retención GPS y soporte de emergencia pendientes. Estudiar cantidad de unidades autorizadas/activas, agrupaciones, tarifas, demanda, dispositivos, conectividad, aceptación del 5%, interés en encomiendas y supervisión. No usar reglamento Esquipulas como prueba normativa de Quezaltepeque.
+Riesgos y pendientes: GPS SO y batería (POC01); cartografía local (POC03); costos mapas/Realtime (medición y límites); pasarela no acepta saldo/transferencias (confirmación contractual); fraude/contracargos (conciliación, política pendiente); concurrencia financiera (POC06); adopción y conectividad (piloto y capacitación); normativa municipal Quezaltepeque, licencias/seguros, intermediación, impuestos/facturación, privacidad, saldo prepago, cláusulas cancelación y encomiendas (consulta profesional); sin compensación monetaria automática plataforma (derechos legales preservados); absorción inicial plataforma condicionada a factibilidad/contrato; tarifas reales, límites de carga, contratos técnicos de sanciones aprobadas, tiempos/radios de distribución pendientes; redondeo ROUND_HALF_UP aprobado; radio de cancelación 500 m y asistencia excepcional aprobados, retención GPS condicionada y contratos técnicos pendientes. Estudiar cantidad de unidades autorizadas/activas, agrupaciones, tarifas, demanda, dispositivos, conectividad, aceptación del 5%, interés en encomiendas y supervisión. No usar reglamento Esquipulas como prueba normativa de Quezaltepeque.
 
 ## Cálculos reproducibles y alcance de evidencia
 
@@ -38,3 +38,7 @@ Continuar al diseño documental; no aprobar lanzamiento hasta resolver proveedor
 
 Cálculos y supuestos históricos sin cambios ni nuevas cotizaciones. Descomponer RF no demuestra adopción, rentabilidad o capacidad. DEC-074–081 están ratificadas; sus contratos técnicos y permisos detallados siguen sujetos a BATCH 01. Las restantes propuestas y pendientes conservan sus dependencias de decisión/diseño.
 
+
+## Revisión de factibilidad RC4
+
+Las cifras anteriores son supuestos históricos y cálculos ilustrativos, no cotización actual ni contrato. Absorción inicial de costos por plataforma condicionada; proveedor de pagos y SMS, cobertura/costos y validación legal siguen abiertos. DEC-094–096 fijan aritmética exacta a dos decimales ROUND_HALF_UP; no confundir presupuesto ilustrativo con evidencia de procesamiento real. Capacidad de pasajeros menor entre cuatro y legal/homologada/segura; peso/dimensiones de carga sin números no validados. No se afirma rentabilidad, capacidad nacional o legalidad por consolidar documentos.
