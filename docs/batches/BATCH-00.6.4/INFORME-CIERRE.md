@@ -82,3 +82,13 @@ Contracargos/déficits/ajustes DEC-099–103 sujetos a validación legal/contrac
 Proveedor SMS/cobertura/costos y contratos PIN de reenvío/expiración/recuperación/intentos acumulativos/concurrencia/desconexión/cambio número; tolerancia de llegada y precisión/antigüedad GPS; estados/orden de eventos; liquidación adicional, negativa de pago, pagadores distintos, custodia máxima y remitente ausente al retorno permanecen pendientes. No se inventan parámetros para desbloquear implementación.
 
 No se ejecutaron POC, pruebas del producto, despliegues, instalaciones, bases de datos o aplicaciones. No cambios de arquitectura/MVP ni force push/eliminación de ramas. RC4 se entrega en PR sin fusionar y sin auto-merge, a la espera de aprobación expresa PO. BATCH 01 no iniciado.
+
+## Publicación comprobada
+
+- Commit de consolidación: `a4b7571736ea3da7dc24f033fe23f3b9bd25e163`, mensaje `docs: consolidate approved BATCH 00.6 decisions into RC4`.
+- `git push -u origin docs/batch-00.6.4-consolidacion` ejecutado correctamente; rama local con seguimiento de su rama remota.
+- [Pull Request #2 — BATCH 00.6.4 — Consolidación de decisiones y especificación RC4](https://github.com/jcmontufar/proyecto-movilidad/pull/2) creado hacia main con inventarios, precedencia, cambios, validaciones, condiciones y limitaciones.
+- Comprobación posterior al push mediante fetch y GitHub: HEAD local y rama remota coinciden en el commit de consolidación; directorio limpio. PR OPEN, `mergedAt=null` y `autoMergeRequest=null`. GitHub muestra exactamente 15 documentos base modificados y cinco entregables añadidos; ningún documento de auditoría histórica modificado.
+- Main local y origin/main siguen en `f52f8bc90b3a9c20d35217e6d370463be6ead210`. Repositorio PUBLIC, sin cambio de visibilidad.
+- Este registro se incorpora como commit documental adicional en la misma rama y PR; conserva el commit inicial. Tras publicarlo se comprueban nuevamente HEAD/origin/GitHub, árbol de archivos, PR sin merge y main intacta. El hash final se comunica en el resumen del chat, evitando hash autorreferente dentro del propio commit.
+- No hay bloqueo técnico para entregar RC4; quedan revisión/aprobación documental PO y las condiciones legales/técnicas/comerciales/experimentales descritas. No iniciar BATCH 01 por el mero cierre de esta entrega.
