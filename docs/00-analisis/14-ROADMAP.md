@@ -1,11 +1,11 @@
 # Roadmap y dependencias
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.1 · **Versión:** v1.0-RC2 candidata a aprobación
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata para aprobación documental y diseño posterior.
 **Fecha:** 27 de noviembre de 2026 (Guatemala). Fuentes: TRANSFERENCIA-BATCH-00.md y prototipo.pdf. Sin implementación ni pruebas ejecutadas.
 
 BATCH 00.1 visión/reglas; 00.2 selección tecnológica y arquitectura; 00.3 factibilidad preliminar con validaciones pendientes; 00.4 documentación candidata y auditoría. BATCH 01 diseño arquitectura, ER, UML, contratos API, seguridad y prototipos. BATCH 02 siete POC; BATCH 03 infraestructura base; BATCH 04 desarrollo funcional incremental; BATCH 05 validación integral; BATCH 06 piloto Quezaltepeque. Subdividir implementación según dependencias, sin inventar fechas. Cada BATCH objetivos, historias, criterios, restricciones, pruebas, evidencias e informe de cierre. Usuario aprueba decisiones; ChatGPT analiza y revisa; Work consolida documentos; Codex implementa/audita en repo privado, no modifica reglas sin autorización.
 
-**Instrucción a Work:** usar esta transferencia y prototipo.pdf para producir los 18 Markdown y ZIP. No tratar este archivo como exportación textual completa, ni copiar propuestas como hechos aprobados. Conservar IDs, vincular RF/RN/DEC/MOD/POC, incluir criterios positivos, negativos, límite y concurrencia. Mantener asuntos pendientes en registro visible, sin inventar acuerdos. Validar coherencia de referencias y numeración, precedencia tarifaria/cancelación, límites de servicio y contabilidad. Declarar hallazgos y cualquier limitación. No implementar código, no publicar en GitHub ni afirmar pruebas ejecutadas. Versión 1.0 candidata, no definitiva hasta revisión del Product Owner y auditoría técnica de Codex.
+**Instrucción a Work:** usar esta transferencia y prototipo.pdf para producir los 18 Markdown y ZIP. No tratar este archivo como exportación textual completa, ni copiar propuestas como hechos aprobados. Conservar IDs, vincular RF/RN/DEC/MOD/POC, incluir criterios positivos, negativos, límite y concurrencia. Mantener asuntos pendientes en registro visible, sin inventar acuerdos. Validar coherencia de referencias y numeración, precedencia tarifaria/cancelación, límites de servicio y contabilidad. Declarar hallazgos y cualquier limitación. Antecedente de entrega Work: no implementar código ni afirmar pruebas ejecutadas. Publicación documental RC4 en rama/PR autorizada por BATCH 00.6.4, sin merge automático. Versión 1.0 candidata, no definitiva hasta revisión del Product Owner y auditoría técnica de Codex.
 
 ## Entregables y salida por etapa
 
@@ -36,3 +36,7 @@ Después de evaluar el piloto: validar municipio, polígonos y requisitos propio
 
 BATCH 00.4.1 refina/audita RC1 y produce RC2 antes de la aprobación de la especificación. BATCH 01 diseña contratos, permisos y precisiones con decisiones PO cuando corresponda; BATCH 02 mantiene siete POC pendientes. Fechas, dependencias de desarrollo y etapas 03–06 sin cambios. No autorización de código.
 
+
+## Consolidación documental RC4 — BATCH 00.6.4
+
+PR #1 de auditoría 00.5 integrado; sus cinco documentos/21 HALL se conservan históricos sin modificación. RC4 consolida DEC-094–157 y precedencia de cancelaciones 00.6.3.1, 18 documentos base y cinco entregables de consolidación. El repositorio es PUBLIC por decisión PO; no cambiar visibilidad. RC4 es candidata a aprobación documental y diseño, no autorización para implementar o iniciar BATCH 01. Después de revisar/aprobar RC4, el PO emitirá mandato específico de diseño; contratos/POC/validación legal siguen sus puertas y ninguna fecha comercial se inventa.

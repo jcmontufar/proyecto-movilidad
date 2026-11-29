@@ -1,49 +1,61 @@
-# Flujos operativos y excepciones
+# Flujos operativos, cancelaciones y excepciones
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.1 · **Versión:** v1.0-RC2 candidata a aprobación
-**Fecha:** 27 de noviembre de 2026 (Guatemala). Fuentes: TRANSFERENCIA-BATCH-00.md y prototipo.pdf. No implementado; criterios y metas no son pruebas ejecutadas.
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata.
+**Fecha:** 28/11/2026, Guatemala. Fuente: mandato aprobado BATCH 00.6.1–00.6.3 y adenda prevalente 00.6.3.1 (DEC-150–157), consolidación 00.6.4. Documentación; sin implementación ni POC ejecutadas.
 
-## Solicitud y adjudicación
+## Solicitud, políticas y adjudicación
 
-1. Cliente declara origen, destino, personas o bultos y oferta no menor al mínimo municipal.
-2. Backend valida cuenta, cobertura y datos; distribuye a conductores activos elegibles.
-3. Cliente y conductores negocian de manera bidireccional en conversaciones privadas e independientes; servidor controla versión y expiración.
-4. Aceptación válida adjudica exclusivamente y reserva comisión/fondos concretos en una transacción. Cierra negociaciones competidoras.
-5. Outbox publica efectos posteriores. Reintentos no repiten adjudicación ni reserva.
+1. Capturar origen/destino acordados, personas/bultos/oferta y datos obligatorios según tipo; validar mínimo/capacidad y autorización.
+2. Al publicar solicitud vigente, congelar versión comercial. Contraofertas bilaterales privadas/versionadas; expiración se valida, sin aprobar ejemplos 180/30 s como duraciones.
+3. Revalidar elegibilidad, cupo, fondos, seguridad inmediata y restricciones condicionadas aplicables. Adjudicar exclusivamente y reservar comisión exacta redondeada en la misma transacción.
+4. Al adjudicar registrar plazo de llegada comprometido y origen servidor de gracia; para siguiente considerar restante actual+transición+traslado. ETA dinámico posterior no amplía plazo.
+5. Outbox y negocio se confirman juntos; efectos asíncronos y reintentos no duplican adjudicación/reserva. Fallo financiero/conflicto: rollback completo.
 
-Fallo financiero o conflicto: rollback completo. Sin adjudicación: no comisión ni reserva. Expiración 180/30 s y radios siguen siendo propuestas.
+## Pasajeros, PIN y siguiente servicio
 
-## Pasajeros y siguiente servicio
+Adjudicado → hacia recogida → llegada efectiva verificada/espera → PIN válido → en curso → finalizado. Máximo un actual y un siguiente; recibir/negociar siguiente en cualquier momento activo sin umbral de cinco minutos, sin iniciarlo antes del cierre permitido del actual. ETA incluye espera real; no ocupado/disponible ni datos de cliente anterior. Evitar interacción insegura al conducir.
 
-Adjudicado → hacia recogida → espera → PIN válido → en curso → finalizado. Conductor tiene máximo un actual y un siguiente; puede recibir y negociar siguiente en cualquier momento activo del actual, sin iniciar el siguiente antes del cierre actual. ETA siguiente incluye tiempo restante, traslado y transición. No mostrar ocupado/disponible ni destino/ubicación del pasajero anterior. Evitar interacción al conducir.
+PIN de inicio se envía al teléfono registrado del pasajero; este lo comunica en recogida y servidor valida para formalizar inicio. No determina bloqueo previo de ordinaria. PIN seguro de cuatro dígitos, único por servicio/operación; cinco fallos/bloqueo inicial cinco minutos; no código al conductor anticipadamente, texto plano ni logs. Recuperación/expiración/reenvío/controles acumulativos/cambio número en BATCH 01; no proveedor SMS elegido.
 
-Cierre válido: cargo único de comisión pactada y liberación de excedentes según diseño financiero. Reclamo independiente no borra comisión. Estados físicos y transiciones definitivos se diseñan en BATCH 01.
+## Cancelación ordinaria: contrato vigente DEC-150–157
 
-## Encomienda
+Radio inicial R=500 m, configurable por municipio/tipo, medido frente al punto de recogida acordado, no teléfono cambiante del cliente. Servidor verifica ubicación reciente/suficientemente precisa; sin esos datos no inventar cercanía, lejanía o llegada. Tolerancia geográfica de llegada y umbrales GPS pendientes BATCH 01.
 
-Declarar bultos, remitente/destinatario y pagador → negociar → adjudicar/reservar → ir a remitente → recoger → transportar → PIN destinatario → entregar/liquidar. Destinatario sin cuenta; remitente comparte PIN, SMS opcional. Imposibilidad de entrega: acordar y registrar devolución y adicional; sin abandono. Reserva de comisión adicional es propuesta; si falta acuerdo o saldo, escalar soporte, procedimiento pendiente.
-
-## Recarga y fondos
-
-Checkout alojado → proveedor procesa → webhook autenticado llega a backend → comprobar pago/monto/referencia → acreditar una sola vez → conciliación. Reintento o desorden no crea saldo extra. Pendiente/fallido no acredita. Desafiliación: resolver compromisos, determinar aporte de flotilla no consumido y devolverlo preservando personal e historia; detalle operativo candidato.
-
-## Cancelaciones
-
-| Evento | Efecto vigente | Precisión pendiente |
+| Estado antes de inicio | Condiciones verificadas | Resultado ordinario |
 |---|---|---|
-| Cliente injustificado antes de inicio | Liberar reserva, conducta/restricciones; sin deuda/compensación MVP | Causalidad y escala verificable |
-| Conductor tras adjudicación incluso emergencia | Cargo equivalente comisión, sin extra | Revisión jurídica/seguridad y clasificación contable |
-| Cliente dentro gracia 30 s | Sin sanción; liberación sin responsabilidad conductor es matriz propuesta | Resolución exacta de conflictos y frontera |
-| Interrupción tras inicio | Siempre disponible por seguridad, emergencia o desacuerdo | Exigibilidad de precio, comisión y umbral bloqueo ordinario |
+| Gracia no agotada (menos de 30 s completos desde adjudicación) | Distancia > R | Permitida, sin sanción y libera reserva |
+| Cualquier instante | Distancia <= R | Bloqueada, incluso durante gracia |
+| Gracia agotada | Plazo de llegada aún no superado, incluida igualdad | Bloqueada |
+| Gracia agotada | Tiempo > límite comprometido Y distancia > R | Permitida; registrar motivo y evaluación de conducta aplicable |
+| Plazo superado | Distancia <= R | Bloqueada |
+| Llegada efectiva/espera | Conductor en recogida verificada | Bloqueada |
+| Viaje iniciado por PIN | Cualquier distancia | Bloqueada; interrupción segura disponible |
+| GPS inválido/obsoleto/impreciso, bloqueo injustificado, emergencia o riesgo | Verificación ordinaria incompleta o seguridad afectada | Asistencia excepcional disponible; no inventar llegada ni forzar conducción |
 
-PIN inicia viaje; su uso como umbral de bloqueo ordinario del cliente es recomendado y requiere confirmación. Ninguna regla autoriza coerción o continuar una conducción insegura. Véanse RN-VIA-001, RN-ENC-004, RN-CAN-001 a RN-CAN-012 y DEC-049.
+Fronteras: 500.000 m pertenece al radio; 500.001 m está fuera solo con lectura válida. A 30.000 s han transcurrido los 30 s de gracia. Igualdad con límite de llegada no equivale a superarlo. La precisión física/GPS no se infiere de estos ejemplos decimales sintéticos. Los mecanismos de desempate de eventos se diseñan en BATCH 01 respetando estas invariantes.
 
-## Incidentes y supervisión
+## Incomparecencia del pasajero (no confundir con entrega de encomienda)
 
-Registrar reporte privado/evidencia → distinguir evento verificable de controversia → automatizar solo conducta verificable según política aprobada → revisión humana de controversia. No sancionar por GPS aislado ni reporte unilateral. Encargado observa activos propios y posición histórica fechada de inactivos; desvinculación retira seguimiento operativo.
+Llegada efectiva verificada por servidor → notificar pasajero → iniciar reloj de siete minutos → registrar intentos de comunicación → verificar ausencia → finalizar compromiso por incumplimiento cliente → liberar reserva sin comisión conductor → registrar evento disciplinario verificable. Sin deuda monetaria automática cliente.
 
+Entrada a R=500 m no inicia el reloj ni demuestra llegada. A 6:59.999 falta tiempo; a 7:00.000 se cumple duración, pero sigue exigiendo llegada/aviso/contactos/ausencia verificados. Tiempo por sí solo no confirma falta. PIN/inicio concurrente con ausencia debe resolver un solo estado; no cobrar y liberar mismos fondos ni duplicar reincidencia.
 
-## Revisión de impacto BATCH 00.4.1
+## Encomiendas y devolución
 
-Flujos sin cambio de negocio. Solicitud/negociación: RF-10.01/02 y RF-11.01 a RF-11.05; adjudicación RF-12.01/02/03; siguiente RF-13.01 a RF-13.06; pasajeros RF-14.01/02/03; encomiendas RF-15.01 a RF-15.08; recarga RF-20.01 a RF-20.05; cancelación RF-23.01 a RF-23.08. No se asume PIN como umbral definitivo del bloqueo ordinario.
+Formulario completo/pagador/condiciones → publicar y congelar política → negociar/adjudicar/reservar → recoger → transportar → llegada válida destino → PIN destinatario por SMS → entregar/liquidar. Destinatario sin cuenta/app; PIN al teléfono declarado, nunca anticipadamente al conductor. Nuevos paquetes: acuerdo antes de transportar, mínimo y reserva actualizados, capacidad segura.
 
+Sin recepción por incumplimiento destinatario: llegada válida destino + espera >=7 min de servidor + contactos + notificación remitente + instancias agotadas + sin entrega + sin culpa conductor → devolución obligatoria al origen. Radio de protección no prueba llegada destino. Recargo estándar inicial 50% precio original, informado antes de contratar, configurable según política de solicitud, a cargo remitente; no nueva negociación obligatoria.
+
+Al autorizar retorno invalidar PIN de entrega y generar PIN independiente al teléfono registrado remitente. Validación de retorno confirma recepción efectiva; si remitente no recibe, soporte. No abandono/entrega simulada. Total comercial separado de efectivo recibido: Q20+Q10=Q30 y, con cobro íntegro al 5%, Q1.50 de comisión. Saldo insuficiente no bloquea devolución segura; incidencia financiera sin inventar deuda, coerción o liquidación excepcional.
+
+## Recargas, déficit y desafiliación
+
+Checkout alojado → proveedor → confirmación autenticada/monto/referencia → abono único → conciliación. Retorno visual no acredita. Política de absorción configurable, plataforma inicialmente sujeta a factibilidad/contrato. Contracargos/atribución de déficit/regularización/ajustes DEC-099–103 condicionados legal/contractualmente; no confundirlos con sobregiro concurrente ni usar personal por responsabilidad flotilla.
+
+Desafiliación por conductor o encargado autorizado, sin consentimiento contraparte → pendiente si compromisos → bloquear nuevas adjudicaciones/transferencias de flotilla → resolver previos preservando seguridad → retorno interno de aporte libre sin tocar personal → finalizar afiliación/revocar seguimiento actual, conservar historia. No retiro de efectivo ni devolución de fondos comprometidos.
+
+## Cancelación atribuible al conductor, incidentes y disciplina
+
+Conductor cancela tras adjudicar incluso emergencia: equivalente a comisión sin extra conforme DEC-044, condicionada a revisión legal/seguridad. No aplicar a ausencia cliente verificada que libera reserva. Distinguir cancelación/interrupción/finalización anticipada acordada; seguridad prevalece. No compensación automática financiada por plataforma, sin limitar derechos legales; liquidación excepcional pendiente.
+
+Reporte privado/evidencia → verificar evento y deduplicar → evaluar escala inicial de 30 días: advertencia informativa, formal, 2 h, 24 h, 72 h, sexta pendiente de revisión. Administrador autorizado puede indefinida motivada/evidenciada/notificada/auditada con revisión/levantamiento. No GPS aislado ni reporte unilateral como infracción probada; sanción no borra cuenta/saldos/historia ni impide resolver seguridad. Soporte ordinario no modifica saldos.

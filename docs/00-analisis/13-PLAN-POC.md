@@ -1,6 +1,6 @@
 # Plan de siete pruebas de concepto
 
-**Proyecto:** proyecto-movilidad · **BATCH:** 00.4.1 · **Versión:** v1.0-RC2 candidata a aprobación
+**Proyecto:** proyecto-movilidad · **BATCH:** 00.6.4 · **Versión:** v1.0-RC4 candidata para aprobación documental y diseño posterior.
 **Fecha:** 27 de noviembre de 2026 (Guatemala). Fuentes: TRANSFERENCIA-BATCH-00.md y prototipo.pdf. Sin implementación ni pruebas ejecutadas.
 
 Todas pendientes de ejecución. Criterios numéricos son metas propuestas, no resultados ni SLA demostrados.
@@ -43,3 +43,19 @@ Estado de las siete: **PENDIENTE DE EJECUCIÓN**. No existen actas de aprobació
 ## Revisión de impacto BATCH 00.4.1
 
 Las siete definiciones de alcance/aceptación de la transferencia permanecen literalmente iguales a RC1. Solo cambia la matriz RF–POC. Relación significa aporte técnico parcial; no que todos los CA se acepten en esa POC. No hay POC adicional ni ejecutada.
+
+## Aporte de RF RC4 dentro de las mismas siete POC
+
+Se conservan literalmente las siete definiciones de objetivo/alcance/aceptación anteriores. Esta matriz agrega vínculos de escenarios técnicos dentro de su alcance; no autoriza ejecución, no crea POC, no convierte cobertura parcial en aceptación de todo CA ni cambia metas propuestas. Los casos comerciales/legales requieren su validación antes de aceptar escenarios dependientes.
+
+| POC | RF adicionales RC4 con aporte técnico parcial | Límite |
+|---|---|---|
+| POC-01 | RF-23.09 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-02 | RF-23.09 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-03 | Sin RF nuevo adicional | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-04 | RF-01.03, RF-02.03, RF-23.09, RF-24.03 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-05 | RF-19.06, RF-20.06, RF-20.07 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-06 | RF-01.03, RF-08.05, RF-12.04, RF-15.09, RF-15.10, RF-15.11, RF-19.06, RF-19.07, RF-20.06, RF-22.07, RF-22.08, RF-22.09, RF-22.10, RF-23.10, RF-23.11, RF-24.03, RF-28.12 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+| POC-07 | RF-28.12 | Solo aislamiento/GPS/reintento/invariantes del alcance original según caso; BATCH 04/05 cubre aceptación funcional restante. |
+
+Los 20 casos de frontera de cancelación se conservan en TRAZABILIDAD-ACTUALIZADA del BATCH. Su revisión es documental; llegada efectiva/precisión GPS y recuperación requieren diseño y POC posterior.
